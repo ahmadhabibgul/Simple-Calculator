@@ -1,4 +1,4 @@
-#Define all the functions being used
+## Define all the functions being used
 def add(x, y):
     return x + y
 
@@ -9,49 +9,63 @@ def multiply(x, y):
     return x * y
 
 def divide(x, y):
+    if y == 0:
+        return "Error: Division by zero!"
     return x / y
 
-#Asks the user for input of the first number
-#Repeatedly asks the user for their input until they enter a number (Integer or FLoat)
+
+# Main calculator loop
 while True:
-    try:
-        x = float(input("What is your first number?\n: "))
-        break
-    except ValueError:
-        print("Please enter a valid number.")
+    # Ask the user what operation they want to perform
+    while True:
+        decision = input(
+            "What operation would you like to perform?\n"
+            "1 = Addition\n"
+            "2 = Subtraction\n"
+            "3 = Multiplication\n"
+            "4 = Division\n"
+            "5 = Exit Calculator\n: "
+        )
 
+        if not decision.isdigit():
+            print("Invalid input. Please enter a number between 1 and 5.")
+            continue
 
-while True:
-    try:
-        y = float(input("What is your first number?\n: "))
-        break
-    except ValueError:
-        print("Please enter a valid number.")
+        decision = int(decision)
 
+        if decision not in range(1, 6):
+            print("Out of range. Please enter a number between 1 and 5.")
+        else:
+            break
 
-#Asks the user what operation they want to perform
-#Repeatedly asks the user for what operation they want until they enter a integer in the range of 1 - 4
-while True:
-    decision = input("What operation would you like to perform?\n1 = Addition\n2 = Subtraction\n3 = Multiplication\n4 = Division\n: ")
-
-    if not decision.isdigit():
-        print("Invalid input. Please enter a number.\n: ")
-        continue
-
-    decision = int(decision)
-
-    if decision not in range(1, 5):
-        print("Out of range. Please enter a number between 1 and 4.\n: ")
-    else:
+    # Exit condition
+    if decision == 5:
+        print("Calculator turned off. Goodbye!")
         break
 
-#Performs the operation the user selected
-if decision == 1:
-    print(add(x, y))
-if decision == 2:
-    print(subtract(x, y))
-if decision == 3:
-    print(multiply(x, y))
-if decision == 4:
-    print(divide(x, y))
+    # Get both numbers
+    while True:
+        try:
+            x = float(input("Enter your first number:\n: "))
+            break
+        except ValueError:
+            print("Please enter a valid number.")
 
+    while True:
+        try:
+            y = float(input("Enter your second number:\n: "))
+            break
+        except ValueError:
+            print("Please enter a valid number.")
+
+    # Perform the operation
+    if decision == 1:
+        print("Result:", add(x, y))
+    elif decision == 2:
+        print("Result:", subtract(x, y))
+    elif decision == 3:
+        print("Result:", multiply(x, y))
+    elif decision == 4:
+        print("Result:", divide(x, y))
+
+    print("-" * 40)  # separator for readability
